@@ -90,6 +90,17 @@ input:focus{outline:none;border-color:var(--accent)}
   <button class="btn ghost" id="leave">Raum verlassen</button>
   <p class="msg" role="alert"></p>
 </section>
+
+<section class="view" id="game">
+  <p id="role" style="color:var(--text)"></p>
+  <p id="hint"></p>
+  <h2 id="phase"></h2>
+  <div class="case"><p id="caseText"></p><span class="stamp" id="timer"></span></div>
+  <h2 id="speaker"></h2>
+  <p id="botLine" style="color:var(--text)"></p>
+  <button class="btn" id="next"></button>
+  <p class="msg" role="alert"></p>
+</section>
 </main>
 <script>
 const AVATARS = ["🦊","🐸","🐼","🦄","🐙","👽","🤖","👻"];
@@ -110,7 +121,7 @@ function refresh(){
 }
 
 function route(){
-  const id = ["create","join","lobby"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+  const id = ["create","join","lobby","game"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === id));
   refresh();
   scrollTo(0,0);
@@ -122,6 +133,7 @@ route();
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="config.js"></script>
-<script src="lobby.js"></script>
+<script src="lobby.js?v=4"></script>
+<script src="game.js?v=4"></script>
 </body>
 </html>

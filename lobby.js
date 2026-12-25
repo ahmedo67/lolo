@@ -38,9 +38,9 @@ async function enter(num, create) {
     if (!joined) return say("Der Raum ist voll (8 Spieler).");
     code = num;
     try { sessionStorage.setItem("lolo-room", code) } catch {}
+    location.hash = "lobby";
     listen();
     say("");
-    location.hash = "lobby";
   } catch (e) { say("Das hat nicht geklappt: " + e.message); }
 }
 
@@ -48,7 +48,7 @@ function listen() {
   roomRef = db.ref("rooms/" + code);
   roomRef.on("value", s => {
     const room = s.val() || {};
-    host = room.host; players = room.players || {}; draw();
+    host = room.host; players = room.players || {}; draw(); onRoom(room);
   });
   db.ref(".info/connected").on("value", s => {
     if (!s.val() || !code) return;
@@ -69,7 +69,8 @@ function draw() {
   }));
   const n = all.filter(p => p.online).length;
   $("start").hidden = host !== uid;
-  $("start").textContent = n < 4 ? `Warte auf Spieler (${n}/4)` : "Bereit! Spielstart folgt im nächsten Schritt";
+  $("start").disabled = n < 2;
+  $("start").textContent = n < 2 ? "Warte auf 1 weiteren Spieler" : "Spiel starten";
 }
 
 $("doCreate").onclick = () => enter(null, true);
@@ -99,4 +100,4 @@ if (invite) $("code").value = "LOLO-" + invite.replace(/\D/g, "").slice(0, 4);
 // Nach dem Neuladen zurück in den Raum
 let last; try { last = sessionStorage.getItem("lolo-room") } catch {}
 if (last) enter(last);
-else if (location.hash === "#lobby") location.hash = "home";
+else if (["#lobby", "#game"].includes(location.hash)) location.hash = "home";
