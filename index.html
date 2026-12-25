@@ -68,17 +68,27 @@ input:focus{outline:none;border-color:var(--accent)}
   <a class="back" href="#home">Zurück</a>
   <h2>Raum erstellen</h2>
   <div class="player"></div>
-  <button class="btn" disabled>Raum erstellen</button>
-  <p>Räume funktionieren noch nicht. Sie kommen im nächsten Schritt.</p>
+  <button class="btn" id="doCreate">Raum erstellen</button>
+  <p class="msg" role="alert"></p>
 </section>
 
 <section class="view" id="join">
   <a class="back" href="#home">Zurück</a>
   <h2>Raum beitreten</h2>
-  <input placeholder="Raumcode, z. B. LOLO-4821" maxlength="9" autocapitalize="characters" aria-label="Raumcode">
+  <input id="code" placeholder="Raumcode, z. B. LOLO-4821" maxlength="9" autocapitalize="characters" aria-label="Raumcode">
   <div class="player"></div>
-  <button class="btn" disabled>Beitreten</button>
-  <p>Beitreten funktioniert noch nicht. Es kommt im nächsten Schritt.</p>
+  <button class="btn" id="doJoin">Beitreten</button>
+  <p class="msg" role="alert"></p>
+</section>
+
+<section class="view" id="lobby">
+  <h2 id="roomCode"></h2>
+  <button class="btn ghost" id="share">Einladung teilen</button>
+  <h2 id="count"></h2>
+  <ul id="list" style="list-style:none;padding:0"></ul>
+  <button class="btn" id="start" disabled></button>
+  <button class="btn ghost" id="leave">Raum verlassen</button>
+  <p class="msg" role="alert"></p>
 </section>
 </main>
 <script>
@@ -100,7 +110,7 @@ function refresh(){
 }
 
 function route(){
-  const id = ["create","join"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+  const id = ["create","join","lobby"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === id));
   refresh();
   scrollTo(0,0);
@@ -108,5 +118,10 @@ function route(){
 addEventListener("hashchange", route);
 route();
 </script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="config.js"></script>
+<script src="lobby.js"></script>
 </body>
 </html>
